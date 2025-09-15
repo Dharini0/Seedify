@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seedify - Awareness today for tomorrow's access</title>
+    <meta name="description" content="Seedify portal for Aadhaar seeding and scholarship awareness. Learn about Direct Benefit Transfer (DBT) and access comprehensive guidelines for students.">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🌱 Seedify</div>
+        <div class="tagline">Awareness today for tomorrow's access</div>
+        <div class="user-info">
+            <span id="welcomeText">Welcome, Guest</span>
+            <button class="btn btn-outline" onclick="showLogin()" data-testid="button-login">Login</button>
+        </div>
+    </header>
+
+    <!-- Accessibility Toolbar -->
+    <div class="accessibility-toolbar" id="accessibilityToolbar">
+        <button class="toggle-btn" data-testid="button-accessibility-toggle">Accessibility</button>
+        <div class="accessibility-controls">
+            <button onclick="toggleDarkMode()" data-testid="button-dark-mode">🌙 Dark Mode</button>
+            <button onclick="toggleHighContrast()" data-testid="button-high-contrast">⚫ High Contrast</button>
+            <button onclick="increaseFontSize()" data-testid="button-increase-font">🔍 Larger Text</button>
+            <button onclick="decreaseFontSize()" data-testid="button-decrease-font">🔍 Smaller Text</button>
+            <button onclick="toggleDyslexiaFont()" data-testid="button-dyslexia-font">📖 Dyslexia Font</button>
+            <button onclick="speakText()" data-testid="button-text-speech">🔊 Text to Speech</button>
+            <button onclick="highlightLinks()" data-testid="button-highlight-links">🔗 Highlight Links</button>
+            <button onclick="invertColors()" data-testid="button-invert-colors">🔄 Invert Colors</button>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="sidebar-nav">
+            <li><a href="#" class="nav-link active" data-page="home" data-testid="nav-home">🏠 Home</a></li>
+            <li><a href="#" class="nav-link" data-page="seeding" data-testid="nav-seeding">🔗 Aadhaar Seeding/De-Seeding</a></li>
+            <li><a href="#" class="nav-link" data-page="account" data-testid="nav-account">👤 Account Details</a></li>
+            <li><a href="#" class="nav-link" data-page="status" data-testid="nav-status">📊 Aadhaar Mapped Status</a></li>
+            <li><a href="#" class="nav-link" data-page="history" data-testid="nav-history">📝 Aadhaar Mapping History</a></li>
+            <li><a href="#" class="nav-link" data-page="request" data-testid="nav-request">🔍 Request Status Check</a></li>
+            <li><a href="#" class="nav-link" data-page="scholarship" data-testid="nav-scholarship">🎓 Scholarship Tracking</a></li>
+            <li><a href="#" class="nav-link" data-page="guidelines" data-testid="nav-guidelines">📋 Guidelines</a></li>
+            <li><a href="#" class="nav-link" data-page="dbt-info" data-testid="nav-dbt-info">ℹ️ DBT Information</a></li>
+            <li><a href="#" class="nav-link" data-page="help" data-testid="nav-help">❓ Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- Mobile menu toggle -->
+    <button class="mobile-menu-toggle" onclick="toggleSidebar()" data-testid="button-mobile-menu">☰</button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- News Ticker -->
+        <div class="news-ticker">
+            <div class="ticker-content">
+                🔔 Latest Update: New Aadhaar seeding guidelines released | 📢 Scholarship applications now open for 2024-25 | ⚠️ Ensure your mobile number is linked with Aadhaar for DBT | 📱 Download Seedify mobile app for quick updates
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="grid">
+                <div class="card">
+                    <h2>📢 Welcome to Seedify</h2>
+                    <p>Your one-stop portal for Aadhaar seeding and scholarship awareness. Ensuring seamless Direct Benefit Transfer (DBT) for all eligible students.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/msjegoi/#" target="_blank" data-testid="link-instagram">
+                            📷 Instagram
+                        </a>
+                        <a href="https://www.youtube.com/@ministryofsocialjustice511" target="_blank" data-testid="link-youtube">
+                            📺 YouTube
+                        </a>
+                        <a href="https://www.linkedin.com/company/ministry-of-social-justice-empowerment-goi" target="_blank" data-testid="link-linkedin">
+                            💼 LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>🎯 Quick Actions</h2>
+                    <button class="btn btn-primary" onclick="showPage('seeding')" data-testid="button-check-seeding">Check Seeding Status</button>
+                    <button class="btn btn-success" onclick="showSeedingProcess()" data-testid="button-learn-seeding">Learn Seeding Process</button>
+                    <button class="btn btn-secondary" onclick="showPage('guidelines')" data-testid="button-view-guidelines">View Guidelines</button>
+                    <button class="btn btn-outline" onclick="window.open('https://www.website.npci.org.in/', '_blank')" data-testid="button-npci-portal">Go to NPCI Portal</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📚 Awareness Materials</h2>
+                <div class="awareness-posters">
+                    <div class="poster-card">
+                        <div class="poster-preview">
+                            <span>📄 Seedify Guidelines</span>
+                        </div>
+                        <h3>Complete Guidelines</h3>
+                        <button class="btn btn-primary" onclick="viewPDF('guidelines')" data-testid="button-view-guidelines-pdf">View PDF</button>
+                        <button class="btn btn-outline" onclick="downloadPDF('guidelines')" data-testid="button-download-guidelines">Download</button>
+                    </div>
+                    <div class="poster-card">
+                        <div class="poster-preview">
+                            <span>🎓 Scholarship Details</span>
+                        </div>
+                        <h3>Scholarship Information</h3>
+                        <button class="btn btn-primary" onclick="viewPDF('scholarship-details')" data-testid="button-view-scholarship-pdf">View PDF</button>
+                        <button class="btn btn-outline" onclick="downloadPDF('scholarship-details')" data-testid="button-download-scholarship">Download</button>
+                    </div>
+                    <div class="poster-card">
+                        <div class="poster-preview">
+                            <span>📊 DBT Awareness</span>
+                        </div>
+                        <h3>DBT Information</h3>
+                        <button class="btn btn-primary" onclick="viewPDF('dbt-poster')" data-testid="button-view-dbt-pdf">View Poster</button>
+                        <button class="btn btn-outline" onclick="downloadPDF('dbt-poster')" data-testid="button-download-dbt">Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aadhaar Seeding Page -->
+        <div id="seeding" class="page">
+            <div class="card">
+                <h2>🔗 Aadhaar Seeding/De-Seeding</h2>
+                <form onsubmit="checkSeedingStatus(event)" data-testid="form-seeding">
+                    <div class="form-group">
+                        <label>Select Operation:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="operation" value="seeding" checked data-testid="radio-seeding"> Seeding</label>
+                            <label><input type="radio" name="operation" value="deseeding" data-testid="radio-deseeding"> De-Seeding</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Seeding Type:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="seedingType" value="fresh" checked data-testid="radio-fresh"> Fresh Seeding</label>
+                            <label><input type="radio" name="seedingType" value="same-bank" data-testid="radio-same-bank"> Same Bank with another account</label>
+                            <label><input type="radio" name="seedingType" value="different-bank" data-testid="radio-different-bank"> From one bank to another</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="refNumber">Reference Number:</label>
+                        <input type="text" id="refNumber" placeholder="Enter reference number" required data-testid="input-reference">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="captcha">Enter Captcha:</label>
+                        <div class="captcha-container">
+                            <span class="captcha-image" id="captchaText" data-testid="text-captcha">ABC123</span>
+                            <input type="text" id="captcha" placeholder="Enter captcha" required data-testid="input-captcha">
+                            <button type="button" onclick="refreshCaptcha()" data-testid="button-refresh-captcha">🔄</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" data-testid="button-check-status">Check Status</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()" data-testid="button-reset-form">Reset</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Account Details Page -->
+        <div id="account" class="page">
+            <div class="card">
+                <h2>👤 Account Details</h2>
+                <p>Please login to view your account details.</p>
+                <button class="btn btn-primary" onclick="showLogin()" data-testid="button-login-account">Login to Continue</button>
+            </div>
+        </div>
+
+        <!-- Aadhaar Mapped Status Page -->
+        <div id="status" class="page">
+            <div class="card">
+                <h2>📊 Aadhaar Mapped Status</h2>
+                <div class="table-container">
+                    <table data-testid="table-mapped-status">
+                        <thead>
+                            <tr>
+                                <th>Aadhaar Number</th>
+                                <th>Bank Name</th>
+                                <th>Mapping Status</th>
+                                <th>DBT Status</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-testid="text-aadhaar-1">XXXX-XXXX-1234</td>
+                                <td data-testid="text-bank-1">State Bank of India</td>
+                                <td><span class="status-badge status-success" data-testid="status-mapped-1">Mapped</span></td>
+                                <td><span class="status-badge status-success" data-testid="status-dbt-1">Active</span></td>
+                                <td data-testid="text-date-1">2024-01-15</td>
+                            </tr>
+                            <tr>
+                                <td data-testid="text-aadhaar-2">XXXX-XXXX-5678</td>
+                                <td data-testid="text-bank-2">HDFC Bank</td>
+                                <td><span class="status-badge status-warning" data-testid="status-mapped-2">Pending</span></td>
+                                <td><span class="status-badge status-warning" data-testid="status-dbt-2">Inactive</span></td>
+                                <td data-testid="text-date-2">2024-01-10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapping History Page -->
+        <div id="history" class="page">
+            <div class="card">
+                <h2>📝 Aadhaar Mapping History</h2>
+                <div class="table-container">
+                    <table data-testid="table-mapping-history">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Operation</th>
+                                <th>Bank</th>
+                                <th>Status</th>
+                                <th>Reference ID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-testid="text-history-date-1">2024-01-15</td>
+                                <td data-testid="text-history-operation-1">Seeding</td>
+                                <td data-testid="text-history-bank-1">State Bank of India</td>
+                                <td><span class="status-badge status-success" data-testid="status-history-1">Completed</span></td>
+                                <td data-testid="text-history-ref-1">REF123456789</td>
+                            </tr>
+                            <tr>
+                                <td data-testid="text-history-date-2">2024-01-10</td>
+                                <td data-testid="text-history-operation-2">De-seeding</td>
+                                <td data-testid="text-history-bank-2">ICICI Bank</td>
+                                <td><span class="status-badge status-success" data-testid="status-history-2">Completed</span></td>
+                                <td data-testid="text-history-ref-2">REF987654321</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Request Status Check Page -->
+        <div id="request" class="page">
+            <div class="card">
+                <h2>🔍 Request Status Check</h2>
+                <form onsubmit="checkRequestStatus(event)" data-testid="form-request-status">
+                    <div class="form-group">
+                        <label for="requestId">Request ID:</label>
+                        <input type="text" id="requestId" placeholder="Enter your request ID" required data-testid="input-request-id">
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-testid="button-check-request">Check Status</button>
+                </form>
+                
+                <div id="requestResult" style="display: none; margin-top: 20px;" data-testid="div-request-result">
+                    <h3>Request Status</h3>
+                    <p><strong>Status:</strong> <span class="status-badge status-success" data-testid="status-request">In Progress</span></p>
+                    <p><strong>Expected Completion:</strong> <span data-testid="text-completion">2-3 working days</span></p>
+                    <p><strong>Last Updated:</strong> <span data-testid="text-last-updated">Today, 2:30 PM</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scholarship Tracking Page -->
+        <div id="scholarship" class="page">
+            <div class="card">
+                <h2>🎓 Scholarship Tracking</h2>
+                <p>Track your scholarship application status and access scholarship portals.</p>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>Check Scholarship Status</h3>
+                        <button class="btn btn-primary" onclick="window.open('https://scholarships.gov.in/All-Scholarships', '_blank')" data-testid="button-nsp-portal">
+                            Visit National Scholarship Portal
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3>Scholarship Guidelines</h3>
+                        <button class="btn btn-success" onclick="viewPDF('scholarship-details')" data-testid="button-scholarship-guidelines">
+                            View Scholarship Details PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guidelines Page -->
+        <div id="guidelines" class="page">
+            <div class="card">
+                <h2>📋 Seedify Guidelines</h2>
+                <p>Complete guidelines for Aadhaar seeding and scholarship applications.</p>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>📄 Complete Guidelines</h3>
+                        <p>Comprehensive step-by-step guide for Aadhaar seeding and DBT process.</p>
+                        <button class="btn btn-primary" onclick="viewPDF('guidelines')" data-testid="button-view-full-guidelines">View Guidelines PDF</button>
+                        <button class="btn btn-outline" onclick="downloadPDF('guidelines')" data-testid="button-download-full-guidelines">Download PDF</button>
+                    </div>
+                    
+                    <div>
+                        <h3>🎓 Scholarship Information</h3>
+                        <p>Detailed information about scholarship eligibility and application process.</p>
+                        <button class="btn btn-success" onclick="viewPDF('scholarship-details')" data-testid="button-view-scholarship-info">View Scholarship Details</button>
+                        <button class="btn btn-outline" onclick="downloadPDF('scholarship-details')" data-testid="button-download-scholarship-info">Download PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DBT Information Page -->
+        <div id="dbt-info" class="page">
+            <div class="card">
+                <h2>ℹ️ Direct Benefit Transfer (DBT) Information</h2>
+                
+                <div class="poster-container">
+                    <h3>📊 DBT Awareness Poster</h3>
+                    <div class="dbt-poster-preview" data-testid="div-dbt-poster">
+                        <div class="dbt-poster-content">
+                            <h2 class="dbt-title">DIRECT BENEFIT TRANSFER</h2>
+                            <p class="dbt-subtitle">Awareness today for tomorrow's benefit</p>
+                            
+                            <h3 class="dbt-heading">Why It Matters!</h3>
+                            
+                            <div class="dbt-points">
+                                <div class="dbt-point">✔ Money goes directly to your bank account.</div>
+                                <div class="dbt-point">✔ No middlemen, no corruption</div>
+                                <div class="dbt-point">✔ Faster access to scholarships, subsidies & pensions.</div>
+                                <div class="dbt-point">✔ Secure & Transparent - Aadhaar based.</div>
+                                <div class="dbt-point">✔ Simple & Inclusive - Every student can benefit.</div>
+                            </div>
+                            
+                            <div class="dbt-links">
+                                <h4>Check Your Status & Apply</h4>
+                                <p>UIDAI Portal → https://tathya.uidai.gov.in/access/login?role=resident</p>
+                                <p>NPCI Portal → https://www.website.npci.org.in/</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="poster-actions">
+                        <button class="btn btn-primary" onclick="viewPDF('dbt-poster')" data-testid="button-view-dbt-poster">View Full Poster</button>
+                        <button class="btn btn-outline" onclick="downloadPDF('dbt-poster')" data-testid="button-download-dbt-poster">Download Poster</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Page -->
+        <div id="help" class="page">
+            <div class="card">
+                <h2>❓ Help & Support</h2>
+                
+                <div class="grid">
+                    <div>
+                        <h3>📞 Contact Information</h3>
+                        <p><strong>Email:</strong> <span data-testid="text-support-email">support@seedify.gov.in</span></p>
+                        <p><strong>Phone:</strong> <span data-testid="text-support-phone">1800-123-4567</span></p>
+                        <p><strong>Hours:</strong> <span data-testid="text-support-hours">Mon-Fri, 9 AM - 6 PM</span></p>
+                    </div>
+                    
+                    <div>
+                        <h3>🔗 Useful Links</h3>
+                        <p><a href="https://socialjustice.gov.in/schemes" target="_blank" data-testid="link-ministry">Ministry of Social Justice</a></p>
+                        <p><a href="https://tathya.uidai.gov.in/access/login?role=resident" target="_blank" data-testid="link-uidai">UIDAI Portal</a></p>
+                        <p><a href="https://www.website.npci.org.in/" target="_blank" data-testid="link-npci">NPCI Portal</a></p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h3>💬 Chat with Us</h3>
+                    <p>Use our chatbot for instant answers to common questions.</p>
+                    <button class="btn btn-primary" onclick="toggleChatbot()" data-testid="button-open-chatbot">Open Chatbot</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PDF Modal -->
+    <div id="pdfModal" class="modal" data-testid="modal-pdf">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="pdfModalTitle" data-testid="text-pdf-title">Document Viewer</h2>
+                <button class="modal-close" onclick="closePDFModal()" data-testid="button-close-pdf">&times;</button>
+            </div>
+            <div id="pdfContent" class="pdf-container" data-testid="div-pdf-content">
+                <div id="loadingPDF" class="loading-state" data-testid="div-loading">Loading PDF...</div>
+                <canvas id="pdfCanvas" style="display: none;" data-testid="canvas-pdf"></canvas>
+                <div class="pdf-controls" style="display: none;" data-testid="div-pdf-controls">
+                    <button onclick="previousPage()" data-testid="button-prev-page">Previous</button>
+                    <span id="pageInfo" data-testid="text-page-info">Page 1 of 1</span>
+                    <button onclick="nextPage()" data-testid="button-next-page">Next</button>
+                    <button onclick="downloadCurrentPDF()" data-testid="button-download-current">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seeding Process Modal -->
+    <div id="seedingProcessModal" class="modal" data-testid="modal-seeding-process">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔗 Aadhaar Seeding Process</h2>
+                <button class="modal-close" onclick="closeSeedingModal()" data-testid="button-close-seeding">&times;</button>
+            </div>
+            <div>
+                <h3>Step 1: Check if Your Aadhaar is Already Seeded</h3>
+                <p>Visit UIDAI official link: <a href="https://tathya.uidai.gov.in/access/login?role=resident" target="_blank">https://tathya.uidai.gov.in/access/login?role=resident</a></p>
+                <p>Enter your Aadhaar Number and OTP received on your mobile.</p>
+                
+                <h3>Step 2: If Not Seeded - How to Seed Aadhaar with Bank</h3>
+                <h4>Option A: Visit Bank Branch</h4>
+                <ol>
+                    <li>Take your Aadhaar Card and Bank Passbook</li>
+                    <li>Ask for the Aadhaar Seeding Form</li>
+                    <li>Fill in details → Aadhaar Number, Bank Account Number, Mobile Number</li>
+                    <li>Submit with a self-attested Aadhaar copy</li>
+                    <li>Bank officer will process → You will get a confirmation SMS</li>
+                </ol>
+                
+                <h4>Option B: ATM Seeding (If Bank Allows)</h4>
+                <ol>
+                    <li>Insert your ATM/Debit Card</li>
+                    <li>Choose 'Aadhaar Seeding' option</li>
+                    <li>Enter your Aadhaar Number</li>
+                    <li>Confirm → You'll get SMS confirmation</li>
+                </ol>
+                
+                <h3>Step 3: Verify Seeding</h3>
+                <p>After 3–5 working days, check again at UIDAI link. If successful, status will show "Aadhaar is seeded with Bank Account."</p>
+                
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="window.open('https://www.website.npci.org.in/', '_blank')" data-testid="button-npci-from-modal">Go to NPCI Portal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" data-testid="modal-login">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 Login to Seedify</h2>
+                <button class="modal-close" onclick="closeLoginModal()" data-testid="button-close-login">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)" data-testid="form-login">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="Enter your email" required data-testid="input-email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" placeholder="Enter your password" required data-testid="input-password">
+                </div>
+                <button type="submit" class="btn btn-primary" data-testid="button-submit-login">Login</button>
+                <button type="button" class="btn btn-outline" onclick="showSignup()" data-testid="button-signup">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" onclick="toggleChatbot()" data-testid="button-chatbot-toggle">💬</button>
+        <div class="chatbot-window" id="chatbotWindow" style="display: none;" data-testid="div-chatbot-window">
+            <div class="chatbot-header">
+                <span>Seedify Assistant</span>
+                <div class="language-toggle">
+                    <button onclick="setLanguage('en')" class="active" data-testid="button-lang-en">EN</button>
+                    <button onclick="setLanguage('hi')" data-testid="button-lang-hi">हि</button>
+                </div>
+            </div>
+            <div class="chatbot-body" id="chatbotBody" data-testid="div-chatbot-body">
+                <!-- Chat messages will be added here -->
+            </div>
+            <div class="chatbot-footer">
+                <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type your message..." data-testid="input-chatbot">
+                <button class="chatbot-send" onclick="sendMessage()" data-testid="button-send-chat">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/chatbot.js"></script>
+    <script src="scripts/accessibility.js"></script>
+</body>
+</html>

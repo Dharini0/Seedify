@@ -1,0 +1,85 @@
+Build me a fully functional prototype website called **Seedify** with the tagline **"Awareness today for tomorrow’s access"**. Use only **HTML, CSS, and JavaScript** (no Tailwind or external frameworks) so that it runs smoothly in localhost.  
+
+The website should replicate the style and structure of the **NPCI BASE portal** (Bharat Aadhaar Seeding Enabler) as shown in my references, but customized for the Aadhaar seeding and scholarship awareness problem statement.  
+
+### Required Features:
+
+1. **Sidebar Navigation (like BASE UI)** with these items:
+   - Home
+   - Aadhaar Seeding/De-Seeding
+   - Account Details
+   - Aadhaar Mapped Status
+   - Aadhaar Mapping History
+   - Request Status Check
+   - Help
+
+2. **Home Page**
+   - Awareness posters and PDF guidelines (I will upload my actual PDF/poster files when Replit asks for them, so provide a placeholder that I can replace).
+   - Notifications/news section at the top showing scrolling updates about Aadhaar seeding and linking.
+   - Social media icons (Instagram, YouTube, LinkedIn) with logos and links:
+     - Instagram → https://www.instagram.com/msjegoi/#
+     - YouTube → https://www.youtube.com/@ministryofsocialjustice511
+     - LinkedIn → https://www.linkedin.com/company/ministry-of-social-justice-empowerment-goi
+
+3. **Aadhaar Seeding/De-Seeding Page**
+   - Form with options:
+     - Radio: Seeding / De-Seeding
+     - Seeding Type: Fresh Seeding / Same Bank with another account / From one bank to another
+     - Reference Number input
+     - Captcha (static code for prototype)
+     - Buttons: “Check Status” and “Reset”
+
+4. **Aadhaar Mapped Status Page**
+   - Table format showing:
+     - Aadhaar number (masked as XXXX-XXXX-1234)
+     - Bank name
+     - Mapping status
+     - DBT status
+     - Last updated date
+   - Display sample values for prototype.
+
+5. **Scholarship Tracking**
+   - Instead of dummy status, provide a button that redirects to:
+     - https://scholarships.gov.in/All-Scholarships
+
+6. **Seeding Request Pop-up**
+   - A button that opens a modal popup explaining the Aadhaar seeding process in simple steps.
+   - Inside the popup, include a “Go to NPCI” button linking to:
+     - https://www.website.npci.org.in/
+
+7. **Bank Guidelines**
+   - Section to view guidelines in a modal.
+   - Download button to download the actual PDF posters (I will upload my PDF file, replace the placeholder link with the uploaded file).
+
+8. **Chatbot Integration**
+   - Floating chatbot icon in the bottom-right corner on every page.
+   - When clicked, it opens a chat window.
+   - The chatbot must be functional using JavaScript with FAQ-based answers, such as:
+     - What is Aadhaar seeding?
+     - How to check scholarship status?
+     - How to de-seed Aadhaar?
+     - How to download bank guidelines?
+   - Chatbot should support **multi-language toggle (English/Hindi)** for prototype.
+
+9. **Accessibility Features**
+   - Buttons for:
+     - Text to Speech (read aloud selected text)
+     - Bigger Text / Smaller Text
+     - Line Height adjustments
+     - Highlight Links
+     - Text Spacing
+     - Dyslexia Friendly font option
+     - Light/Dark mode toggle
+     - Invert Colors
+
+10. **Login/Signup**
+    - Create a login/signup page where credentials are stored in **Firebase** for authentication.
+    - Basic email/password fields only for prototype.
+
+### Notes:
+- Keep the design clean and lightweight (CSS-only, no Tailwind or Bootstrap).
+- All links must be functional redirects.
+- Replace placeholder PDF/poster links with my actual uploads later.
+- The chatbot and multi-language toggle must be responsive and functional.
+
+Now generate the complete code for this website with all HTML, CSS, and JavaScript in one project so it runs in localhost properly.
